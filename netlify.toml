@@ -6,6 +6,8 @@
 
 [build.environment]
   NODE_VERSION = "24"         # build with Node 24 (long-term support)
+  VITE_SUPABASE_URL=https://iumcfklrbwwplnhkizzi.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_DqsAetsxIuofjPzZKqQZlw_gtJ-cfBE
 
 # Single-page app fix: any address that isn't a real file (like /blog or /about)
 # gets index.html, and React Router shows the right page.

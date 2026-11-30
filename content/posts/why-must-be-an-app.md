@@ -1,7 +1,7 @@
 ---
 title: Why Does It Need to Be a Mobile App?
 date: 2026-11-30
-tags: [mobile-app-development, ios, android]
+tags: [tech, mobile-app-development, ios, android]
 summary: Why does it need to be a mobile app? A question my mentor asked me back when I was starting out.
 ---
 
