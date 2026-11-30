@@ -2,6 +2,7 @@ import Markdown from 'react-markdown'
 import { Link, useParams } from 'react-router'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
+import LikeButton from '../../../components/LikeButton'
 import Tag from '../../../components/Tag'
 import TableOfContents from '../../../components/TableOfContents'
 import { useActiveHeading } from '../../../hooks/useActiveHeading'
@@ -81,7 +82,11 @@ export default function PostPage() {
           </Markdown>
         </div>
 
-        <footer className="mt-16 border-t border-line pt-8">
+        {/* flex justify-between -> like button on the left (like social media), back link on the right */}
+        <footer className="mt-16 flex items-center justify-between border-t border-line pt-8">
+          {/* key={post.slug} -> going from one post to another gives a FRESH button,
+              so it never shows the previous post's count or liked state */}
+          <LikeButton key={post.slug} slug={post.slug} />
           <Link to="/blog" className="text-sm text-muted hover:text-leaf">
             ← Back to all posts
           </Link>
