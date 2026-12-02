@@ -17,17 +17,17 @@ The examples above happen because intense emotions hijack our logical thinking. 
 
 Managing emotions is not the same as suppressing them. Those two are completely different. Managing your emotions is healthy, while bottling them up is one of the worst things you can do.
 
-### 1. Understand why you feel that way
+### Understand why you feel that way
 
 Start by asking: *What is the actual source of this emotion?* Identifying the root cause is already half the battle. Once we understand what triggers a specific reaction, we gain control over how we respond. If a trigger consistently brings negativity, we can set boundaries or avoid it. If something brings genuine joy and peace, we can make more room for it. Simple, yet effective.
 
-### 2. Let your emotions wash over you
+### Let your emotions wash over you
 
 Do not suppress what you feel. Bottling emotions up only builds pressure over time—and eventually, everything goes *kaboom*, leading to the exact impulsive mistakes we want to avoid.
 
 Instead, pause before reacting to others, and let the emotion wash over you. Feel it and acknowledge it. If we are sad, it is okay to cry. If we are angry, it is okay to vent, exercise, or punch a pillow (just not another person). The point is to give the emotion a safe outlet. Besides, feeling sad, happy, or angry is completely normal—it is simply part of being human.
 
-### 3. Share the weight with someone you trust
+### Share the weight with someone you trust
 
 Sometimes, what we are carrying is simply too heavy to hold alone. The good news is that we do not have to. Sharing our burden with someone we trust—whether that is family, siblings, friends, a partner, or even a pet—can immediately take the edge off.
 
