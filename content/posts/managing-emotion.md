@@ -1,6 +1,6 @@
 ---
 title: Managing Emotions
-date: 2026-11-30
+date: 2026-12-01
 tags: [emotion, psychology, self-development]
 summary: "Why emotions override logic—and how to manage them without suppressing what you feel."
 ---
