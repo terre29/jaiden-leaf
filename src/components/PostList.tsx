@@ -31,10 +31,15 @@ export default function PostList({ posts, activeTag }: PostListProps) {
                                       negative margin so text still lines up with the heading
           */}
           <article className="group relative -mx-3 flex flex-col gap-1 rounded-lg px-3 py-4 transition-colors hover:bg-surface sm:grid sm:grid-cols-[7rem_1fr] sm:gap-4">
-            {/* <time> is the proper HTML tag for dates. tabular-nums lines digits up. */}
-            <time dateTime={post.date} className="font-mono text-sm tabular-nums text-muted sm:pt-0.5">
-              {formatDate(post.date)}
-            </time>
+            {/*
+              Date + reading time.
+                phone (flex-row):   "Nov 30, 2026 · 4 min read" on one line
+                sm: (flex-col):     date on top, "4 min read" below it, in the 7rem date column
+              <time> is the proper HTML tag for dates. tabular-nums lines digits up.
+            */}
+            <div className="flex gap-1.5 font-mono text-sm tabular-nums text-muted sm:flex-col sm:gap-0 sm:pt-0.5">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+            </div>
 
             <div>
               <h3 className="font-semibold text-ink transition-colors group-hover:text-leaf">

@@ -5,6 +5,8 @@ tags: [tech, mobile-app-development, ios, android]
 summary: Why does it need to be a mobile app? A question my mentor asked me back when I was starting out.
 ---
 
+![MobileApp](https://iumcfklrbwwplnhkizzi.supabase.co/storage/v1/object/sign/post-image/Mobile%20Application.jpg?token=eyJraWQiOiI4ZjUzZmIwMS0yMzkwLTQ0OGUtYWM5ZS01ZTA0ZmQyODQxNDAiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJwb3N0LWltYWdlL01vYmlsZSBBcHBsaWNhdGlvbi5qcGciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2MTk0NzQ1LCJleHAiOjQ5MTgyNTg3NDV9.cPvLQchl3P5Hrpxd1uPVmtMU3OF1VLmKsIPBogzOSlyQqFhoCZiNmDE-ZnQorEAoRGWLeFmec1a6Daa9KbUKZA)
+
 ## So, why must it be a mobile app?
 
 That was the first question my mentor asked us during my time at the Apple Developer Academy. Our answer was, "Because it's convenient—everybody has a mobile phone, right? Besides, it's cool." As you can probably guess, that wasn't quite the right answer.

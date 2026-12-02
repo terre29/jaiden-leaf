@@ -5,6 +5,8 @@ import remarkGfm from 'remark-gfm'
 import CommentCountLink from '../../../components/CommentCountLink'
 import Comments from '../../../components/Comments'
 import LikeButton from '../../../components/LikeButton'
+import MarkdownImage from '../../../components/MarkdownImage'
+import ShareButton from '../../../components/ShareButton'
 import Tag from '../../../components/Tag'
 import TableOfContents from '../../../components/TableOfContents'
 import { useActiveHeading } from '../../../hooks/useActiveHeading'
@@ -61,9 +63,13 @@ function PostView({ post }: { post: Post }) {
         </Link>
 
         <header className="mt-6 border-b border-line pb-8">
-          <time dateTime={post.date} className="text-sm text-muted">
-            {formatDate(post.date)}
-          </time>
+          {/* Date · reading time, e.g. "Nov 30, 2026 · 4 min read" */}
+          <p className="text-sm text-muted">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {/* aria-hidden -> screen readers skip the dot, it's only a visual separator */}
+            <span aria-hidden="true"> · </span>
+            {post.readingMinutes} min read
+          </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-balance md:text-4xl">
             {post.title}
           </h1>
@@ -74,13 +80,20 @@ function PostView({ post }: { post: Post }) {
             ))}
           </div>
 
-          {/* Reactions: like + comment count. Hidden when Supabase isn't set up. */}
-          {supabase && (
-            <div className="mt-6 flex items-center gap-3">
-              <LikeButton likes={likes} />
-              <CommentCountLink count={comments?.length ?? null} />
-            </div>
-          )}
+          {/*
+            Reactions: like + comment count + share.
+            Like and comments need Supabase, so they hide when it isn't set up. Share always works.
+            flex-wrap -> on a very narrow phone the pills wrap to a second line instead of overflowing
+          */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {supabase && (
+              <>
+                <LikeButton likes={likes} />
+                <CommentCountLink count={comments?.length ?? null} />
+              </>
+            )}
+            <ShareButton title={post.title} path={`/blog/${post.slug}`} />
+          </div>
         </header>
 
         {/* ---------- Table of contents for PHONES ----------
@@ -103,7 +116,11 @@ function PostView({ post }: { post: Post }) {
             prose-headings:scroll-mt-24 -> when jumping to a heading, stop 6rem below
                                            the top so the sticky header doesn't cover it */}
         <div className="prose prose-leaf mt-8 max-w-none md:prose-lg prose-headings:scroll-mt-24 prose-a:no-underline hover:prose-a:underline">
-          <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
+          <Markdown
+            remarkPlugins={[remarkGfm]}
+            rehypePlugins={[rehypeSlug]}
+            components={{ img: MarkdownImage }} // images: lazy loading, Supabase paths, captions
+          >
             {post.content}
           </Markdown>
         </div>
