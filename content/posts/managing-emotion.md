@@ -5,6 +5,8 @@ tags: [emotion, psychology, self-development]
 summary: "Why emotions override logic—and how to manage them without suppressing what you feel."
 ---
 
+![Emotion](https://iumcfklrbwwplnhkizzi.supabase.co/storage/v1/object/sign/post-image/emotions.jpg?token=eyJraWQiOiI4ZjUzZmIwMS0yMzkwLTQ0OGUtYWM5ZS01ZTA0ZmQyODQxNDAiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJwb3N0LWltYWdlL2Vtb3Rpb25zLmpwZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTYyNjUxNjksImV4cCI6NDkxODMyOTE2OX0.Io3RR9pw_GZ-xxJOU9rx761LjpJN3W_Muoa1yQoKBuRBpFCd_RJjGZh9tHMUNZ-cTs7ibMG-eJBuWgCVeADxkQ)
+
 ## Sometimes, people do dumb things
 
 We have all seen what it looks like when someone gets overly emotional—or better yet, we have been too emotional ourselves and ended up doing something stupid. No calm, rational person would ever slam their desk until it breaks. That is completely illogical, yet people do things like that all the time when they are angry.
