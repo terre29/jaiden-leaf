@@ -43,8 +43,8 @@ export type ProjectLink =
 // TODO: replace both with your real projects
 export const projects: Project[] = [
   {
-    slug: 'itz-time',
-    name: "ITZ-Time",
+    slug: 'itz-now',
+    name: "ITZ-Now",
     tagline: "Small tasks, never forget",
     description: "Plan and create your task everyday, handle them gracefully. ITZ-Task allow you to create and store your tasks, it is also can handle interruption",
     year: '2026',
@@ -63,14 +63,14 @@ export const projects: Project[] = [
     tagline: "Handle VTuber's Discord server needs",
     description: 'Help fans keep updated by hooking Twitter (X) and Youtube',
     year: '2021',
-    stack: ['Java Script', 'Discord'], 
-    color: '#5b8def', 
+    stack: ['Java Script', 'Discord'],
+    color: '#5b8def',
     images: ['/projects/speech_mascot_light.png'], // shown in the light theme
     darkImages: ['/projects/speech_mascot_dark.png'], // shown in the dark theme
     imageShape: 'mockup',
     emoji: '🗣️',
     links: [
-      { kind: 'github', href: 'https://github.com/terre29/SPEECH-Bot'}
+      { kind: 'github', href: 'https://github.com/terre29/SPEECH-Bot' }
     ], // TODO: add an app-store / github / website link
   },
 ]
