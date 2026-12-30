@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import MarkdownImage from '../../components/MarkdownImage'
 import Tag from '../../components/Tag'
 import { books, now, type Book } from '../../about'
 import { formatDate } from '../../posts'
@@ -17,7 +18,9 @@ export default function AboutPage() {
       {/* Same Markdown setup as a blog post: prose styles the text, prose-leaf colours it.
           prose keeps lines at a readable width (~65 characters) by itself. */}
       <div className="prose prose-leaf mt-6 md:prose-lg">
-        <Markdown remarkPlugins={[remarkGfm]}>{aboutText}</Markdown>
+        <Markdown remarkPlugins={[remarkGfm]} components={{ img: MarkdownImage }}>
+          {aboutText}
+        </Markdown>
       </div>
 
       {/* ------------ Resume ------------*/}

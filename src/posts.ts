@@ -9,6 +9,7 @@ export type Post = {
   tags: string[]
   summary: string
   content: string // the Markdown body (everything below the --- block)
+  readingMinutes: number // estimated, see readingTime() below
 }
 
 export type Heading = {
@@ -16,6 +17,12 @@ export type Heading = {
   text: string
   depth: 2 | 3 // ## = 2, ### = 3
 }
+
+// Average adult reading speed on a screen is about 200-250 words per minute. We use the middle.
+// It MUST be up here, above `posts`: building the posts list calls readingTime(), which uses it.
+// A `const` can't be used before its line has run ("Cannot access ... before initialization"),
+// unlike a `function`, which JavaScript lifts ("hoists") to the top of the file.
+const WORDS_PER_MINUTE = 230
 
 // Vite reads every .md file at build time and gives us its text.
 const files = import.meta.glob('/content/posts/*.md', {
@@ -34,6 +41,7 @@ export const posts: Post[] = Object.entries(files).map(([path, raw]) => {
     tags: Array.isArray(data.tags) ? data.tags : [],
     summary: String(data.summary ?? ''),
     content,
+    readingMinutes: readingTime(content),
   }
 })
 
@@ -83,6 +91,27 @@ export function filterPosts(posts: Post[], { tag, query }: { tag: string; query:
     const text = [post.title, post.summary, ...post.tags].join(' ').toLowerCase()
     return words.every((word) => text.includes(word))
   })
+}
+
+// ---------- Reading time ----------
+
+// How many minutes a post takes to read: words / reading speed, rounded UP.
+// It runs once per post when the site loads its posts, never while someone is reading.
+export function readingTime(markdown: string) {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, ' ') // code blocks: people scan code, they don't read it word by word
+    .replace(/~~~[\s\S]*?~~~/g, ' ') // (the other way to write a code block)
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images ![alt](src): nothing to read
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links [text](url): keep the text, drop the URL
+    .replace(/^\s*[-+]\s+/gm, ' ') // list bullets "- item" (but keep hyphens inside words like "well-known")
+    .replace(/[#>*_`~|]/g, ' ') // other Markdown symbols (# headings, > quotes, **bold**, tables...)
+
+  // Split on any run of spaces/newlines and count the pieces.
+  // filter(Boolean) drops the empty pieces you get at the very start or end.
+  const words = text.split(/\s+/).filter(Boolean).length
+
+  // Math.ceil rounds UP (2.1 -> 3), and Math.max(1, ...) makes sure a short post says "1 min", never "0 min".
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))
 }
 
 // "2026-11-20" -> "Nov 20, 2026"
